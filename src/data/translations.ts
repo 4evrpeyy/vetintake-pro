@@ -1,0 +1,447 @@
+import { Language } from '@/types/intake';
+
+export const UI_TEXT = {
+  appTitle: { en: 'VetIntake Pro', es: 'VetIntake Pro' },
+  appSubtitle: { en: 'Pre-Visit Pet Check-In', es: 'Registro Previo a la Consulta' },
+  staffLockTooltip: { en: 'Staff View', es: 'Vista del Personal' },
+  next: { en: 'Continue', es: 'Continuar' },
+  back: { en: 'Back', es: 'Atrás' },
+  submit: { en: 'Complete Check-In', es: 'Completar Registro' },
+  yes: { en: 'Yes', es: 'Sí' },
+  no: { en: 'No', es: 'No' },
+  unsure: { en: 'Unsure', es: 'No estoy seguro' },
+  left: { en: 'Left', es: 'Izquierdo' },
+  right: { en: 'Right', es: 'Derecho' },
+  both: { en: 'Both', es: 'Ambos' },
+  optional: { en: 'Optional', es: 'Opcional' },
+
+  // Step 1: Basics
+  step1Title: { en: 'Let’s get started', es: 'Comencemos' },
+  step1Sub: { en: 'Tell us a little about your pet so your care team is ready.', es: 'Cuéntenos un poco sobre su mascota para preparar al equipo.' },
+  petNameLabel: { en: 'Pet’s Name', es: 'Nombre de la mascota' },
+  petNamePlaceholder: { en: 'e.g. Bella, Max, Luna', es: 'ej. Bella, Max, Luna' },
+  ownerLastNameLabel: { en: 'Owner Last Name (Optional)', es: 'Apellido del dueño (Opcional)' },
+  ownerLastNamePlaceholder: { en: 'e.g. Garcia', es: 'ej. García' },
+  speciesLabel: { en: 'Dog or Cat?', es: '¿Perro o Gato?' },
+  dog: { en: 'Dog', es: 'Perro' },
+  cat: { en: 'Cat', es: 'Gato' },
+  sexLabel: { en: 'Sex & Spay/Neuter Status', es: 'Sexo y Esterilización' },
+  sexOptions: {
+    mn: { en: 'Male Neutered', es: 'Macho Castrado' },
+    mi: { en: 'Male Intact', es: 'Macho Entero' },
+    fs: { en: 'Female Spayed', es: 'Hembra Esterilizada' },
+    fi: { en: 'Female Intact', es: 'Hembra Entera' },
+    unsure: { en: 'Unsure', es: 'No estoy seguro' },
+  },
+  ageLabel: { en: 'Age', es: 'Edad' },
+  years: { en: 'Years', es: 'Años' },
+  months: { en: 'Months', es: 'Meses' },
+  visitTypeLabel: { en: 'What brings you in today?', es: '¿Cuál es el motivo de la visita hoy?' },
+  visitWellness: { en: 'Wellness / Vaccines / Annual', es: 'Bienestar / Vacunas / Anual' },
+  visitWellnessSub: { en: 'Routine check-up & preventive care', es: 'Revisión de rutina y cuidado preventivo' },
+  visitSick: { en: 'Sick / Concern / Recheck', es: 'Enfermedad / Molestia / Revisión' },
+  visitSickSub: { en: 'New symptoms, injury, or follow-up', es: 'Síntomas nuevos, lesión o seguimiento' },
+  wellnessConcernChip: { en: 'Any new concerns today?', es: '¿Alguna molestia nueva hoy?' },
+  wellnessConcernYes: { en: 'Yes, I noticed a concern', es: 'Sí, noté una molestia' },
+  wellnessConcernNo: { en: 'No concerns — feeling great!', es: 'Sin molestias — ¡se siente muy bien!' },
+
+  // Step 2: Complaints & Baselines
+  step2Title: { en: 'What’s going on today?', es: '¿Qué está pasando hoy?' },
+  step2Sub: { en: 'Tap all areas that apply so we only ask relevant questions.', es: 'Toque todas las áreas que apliquen para hacer solo las preguntas relevantes.' },
+  baselinesTitle: { en: 'Daily Baselines', es: 'Estado Diario' },
+  energyLabel: { en: 'Energy Level', es: 'Nivel de Energía' },
+  energyScale: {
+    1: { en: '1 · Very lethargic', es: '1 · Muy decaído' },
+    2: { en: '2 · Quieter than usual', es: '2 · Más quieto de lo normal' },
+    3: { en: '3 · Slightly lower', es: '3 · Un poco bajo' },
+    4: { en: '4 · Mostly normal', es: '4 · Casi normal' },
+    5: { en: '5 · Normal / playful', es: '5 · Normal / juguetón' },
+  },
+  appetiteLabel: { en: 'Appetite', es: 'Apetito' },
+  appetiteScale: {
+    1: { en: '1 · Refusing all food', es: '1 · Rechaza toda comida' },
+    2: { en: '2 · Only treats / coaxing', es: '2 · Solo premios / con insistencia' },
+    3: { en: '3 · Eating half', es: '3 · Come la mitad' },
+    4: { en: '4 · Slightly picky', es: '4 · Un poco selectivo' },
+    5: { en: '5 · Eating normally', es: '5 · Come normal' },
+  },
+  waterLabel: { en: 'Water Intake', es: 'Consumo de Agua' },
+  waterOptions: {
+    less: { en: 'Less than normal', es: 'Menos de lo normal' },
+    normal: { en: 'Normal', es: 'Normal' },
+    more: { en: 'Drinking much more than normal', es: 'Bebiendo mucho más de lo normal' },
+  },
+  onsetLabel: { en: 'When did this start?', es: '¿Cuándo comenzó esto?' },
+  onsetOptions: {
+    today: { en: 'Started today', es: 'Comenzó hoy' },
+    '1_2_days': { en: '1–2 days', es: '1–2 días' },
+    '3_7_days': { en: '3–7 days', es: '3–7 días' },
+    '1_4_weeks': { en: '1–4 weeks', es: '1–4 semanas' },
+    over_1_month: { en: '> 1 month / chronic', es: '> 1 mes / crónico' },
+  },
+  emergencyCheckTitle: { en: 'Quick Safety Check', es: 'Chequeo Rápido de Seguridad' },
+  seizureCollapseLabel: { en: 'Active seizure, collapse, or unable to stand', es: 'Convulsión activa, colapso o no puede pararse' },
+  toxinExposureLabel: { en: 'Possible toxin or human medication eaten (e.g. chocolate, lilies, xylitol, grapes, raisins, antifreeze)', es: 'Posible ingestión de toxina o medicina humana (ej. chocolate, lirios, xilitol, uvas, pasas, anticongelante)' },
+
+  // Red Flag Banner
+  redFlagBannerTitle: { en: 'Please Alert Our Team Right Away', es: 'Por Favor Avise a Nuestro Equipo de Inmediato' },
+  redFlagBannerBody: {
+    en: 'Please alert the front desk immediately (or call {phone} / nearest emergency clinic right now). Do not wait in line to finish this form.',
+    es: 'Por favor avise a recepción de inmediato (o llame al {phone} / clínica de emergencias más cercana ahora mismo). No espere en fila para terminar este formulario.',
+  },
+
+  // GI Studio
+  giTitle: { en: 'Stomach, Stool & Vomiting Details', es: 'Detalles de Estómago, Heces y Vómito' },
+  stoolIssueToggle: { en: 'Loose stool, diarrhea, or straining to poop?', es: '¿Heces blandas, diarrea o esfuerzo para defecar?' },
+  fecalChartTitle: { en: 'Tap the closest stool appearance (1–7)', es: 'Toque la apariencia más cercana de las heces (1–7)' },
+  stoolModifiersTitle: { en: 'Any of these noticed? (Tap all that apply)', es: '¿Notó algo de esto? (Toque todo lo que aplique)' },
+  stoolModifiers: {
+    bright_red_blood: { en: 'Bright red blood streaks', es: 'Hilos de sangre rojo brillante' },
+    dark_tarry: { en: 'Dark / black tarry stool', es: 'Heces oscuras / negras alquitranadas' },
+    mucus: { en: 'Slimy mucus', es: 'Mucosidad viscosa' },
+    straining: { en: 'Straining / frequent small amounts', es: 'Esfuerzo / cantidades pequeñas frecuentes' },
+    house_accidents: { en: 'Accidents in house', es: 'Accidentes dentro de casa' },
+    worms_rice: { en: 'Worms / rice-like segments seen', es: 'Lombrices o segmentos como arroz' },
+    no_bm_48h: { en: 'No bowel movement > 48h', es: 'Sin defecar por más de 48h' },
+  },
+  diarrheaPatternQ: { en: 'Which best describes the trips?', es: '¿Cuál describe mejor las evacuaciones?' },
+  diarrheaPatterns: {
+    large_watery: { en: 'Large watery puddles / accidents', es: 'Charcos grandes y aguados / accidentes' },
+    frequent_small_straining: { en: 'Frequent small trips with straining', es: 'Viajes frecuentes en poca cantidad con esfuerzo' },
+    mix: { en: 'Mix of both', es: 'Mezcla de ambos' },
+  },
+  otherPetsStoolQ: { en: 'Are any other pets in your home having soft stool?', es: '¿Alguna otra mascota en casa tiene heces blandas?' },
+  otherPetsOptions: {
+    yes: { en: 'Yes', es: 'Sí' },
+    no: { en: 'No', es: 'No' },
+    only_pet: { en: 'Only pet', es: 'Única mascota' },
+  },
+  giExposure2WkQ: { en: 'Boarding, daycare, groomer, or dog park in the last 2 weeks?', es: '¿Pensión, guardería, estética o parque para perros en las últimas 2 semanas?' },
+  vomitToggle: { en: 'Vomiting or bringing up food/liquid?', es: '¿Vómitos o devolución de comida/líquido?' },
+  vomitCompareTitle: { en: 'Which looks closest to what happened?', es: '¿Cuál se parece más a lo que ocurrió?' },
+  activeVomitTitle: { en: 'Active Vomiting', es: 'Vómito Activo' },
+  activeVomitDesc: { en: 'Belly heaving/retching, gagging noise, brings up digested food, yellow bile, or foam.', es: 'Esfuerzo abdominal, arcadas, saca comida digerida, bilis amarilla o espuma.' },
+  regurgTitle: { en: 'Passive Regurgitation', es: 'Regurgitación Pasiva' },
+  regurgDesc: { en: 'Sudden, quiet, no belly heaving, brings up undigested or tube-shaped food/water shortly after eating.', es: 'Repentino, silencioso, sin arcadas, saca comida sin digerir o agua poco después de comer.' },
+  vomitUnsure: { en: 'Not sure which one', es: 'No estoy seguro cuál es' },
+  vomitFreqQ: { en: 'How many times?', es: '¿Cuántas veces?' },
+  vomitContentsQ: { en: 'What came up?', es: '¿Qué salió?' },
+  vomitContents: {
+    undigested_food: { en: 'Undigested food', es: 'Comida sin digerir' },
+    yellow_bile: { en: 'Yellow bile / foam', es: 'Bilis amarilla / espuma' },
+    white_foam: { en: 'White foam', es: 'Espuma blanca' },
+    pink_blood: { en: 'Pink tinge / blood', es: 'Tinte rosado / sangre' },
+    coffee_ground: { en: 'Dark coffee-ground look', es: 'Aspecto oscuro como café molido' },
+  },
+  bloatedBellyQ: { en: 'Trying to vomit with nothing coming up AND belly looks bloated or tight?', es: '¿Intenta vomitar sin que salga nada Y el abdomen se ve inflamado o tenso?' },
+  keepsWaterQ: { en: 'Can {pet} keep water down right now?', es: '¿Puede {pet} retener el agua en este momento?' },
+  keepsWaterOptions: {
+    yes: { en: 'Yes', es: 'Sí' },
+    vomits_after_drinking: { en: 'Vomits shortly after drinking', es: 'Vomita poco después de beber' },
+    not_tried: { en: 'Hasn’t tried water', es: 'No ha intentado beber agua' },
+  },
+  vomitTimingQ: { en: 'When does it usually happen?', es: '¿Cuándo ocurre normalmente?' },
+  vomitTimingOptions: {
+    right_after_eating: { en: 'Right after eating', es: 'Justo después de comer' },
+    hours_after: { en: 'Hours after eating', es: 'Horas después de comer' },
+    empty_stomach_morning: { en: 'Empty stomach / early morning', es: 'Estómago vacío / madrugada' },
+    random: { en: 'Random times', es: 'En momentos aleatorios' },
+  },
+  chewItemQ: { en: 'Any chance {pet} chewed or swallowed something unusual?', es: '¿Hay posibilidad de que {pet} masticara o tragara algo inusual?' },
+  chewItemOptions: {
+    toy_sock_fabric: { en: 'Missing toy / sock / fabric', es: 'Juguete, calcetín o tela faltante' },
+    string_ribbon_hairtie: { en: 'String, ribbon, or hair tie', es: 'Hilo, listón o liga para el cabello' },
+    bone_corncob_trash: { en: 'Bone / corn cob / trash', es: 'Hueso / elote / basura' },
+    nothing_noticed: { en: 'Nothing noticed', es: 'Nada notado' },
+  },
+
+  // Body Map
+  bodyMapTitle: { en: 'Tap Where It Hurts or Looks Different', es: 'Toque Donde Le Duele o Se Ve Diferente' },
+  bodyMapSub: { en: 'Choose Left or Right side, tap the spot on the body, then pick what you see.', es: 'Elija lado Izquierdo o Derecho, toque el punto en el cuerpo y luego elija lo que ve.' },
+  leftSide: { en: 'Left Side', es: 'Lado Izquierdo' },
+  rightSide: { en: 'Right Side', es: 'Lado Derecho' },
+  undoLastPin: { en: 'Undo Last Pin', es: 'Deshacer Último Punto' },
+  bodyTags: {
+    lump_bump: { en: 'Lump / Bump', es: 'Bulto / Protuberancia' },
+    rash_redness: { en: 'Rash / Redness', es: 'Sarpullido / Rojez' },
+    wound_cut: { en: 'Wound / Cut', es: 'Herida / Corte' },
+    licking_itchy: { en: 'Licking / Itchy', es: 'Se lame / Picazón' },
+    sore_limping: { en: 'Sore / Limping', es: 'Adolorido / Cojea' },
+    swelling: { en: 'Swelling', es: 'Hinchazón' },
+  },
+
+  // Urinary
+  urinaryTitle: { en: 'Peeing, Litter Box & Drinking', es: 'Orina, Arenero y Consumo de Agua' },
+  urinaryPatternQ: { en: 'What did you notice?', es: '¿Qué notó?' },
+  urinaryPatternOptions: {
+    straining: { en: 'Straining / frequent trips', es: 'Esfuerzo / viajes frecuentes' },
+    drinking_peeing_more: { en: 'Drinking or peeing more', es: 'Bebiendo u orinando más' },
+    both: { en: 'Both', es: 'Ambos' },
+  },
+  urineOutputQ: { en: 'When {pet} tries to go, is urine actually coming out?', es: 'Cuando {pet} intenta orinar, ¿realmente sale orina?' },
+  urineOutputOptions: {
+    normal: { en: 'Normal amount', es: 'Cantidad normal' },
+    few_drops: { en: 'Just a few drops', es: 'Solo unas gotas' },
+    nothing: { en: 'Nothing at all / dry trips', es: 'Nada en absoluto / intentos secos' },
+    unsure: { en: 'Not sure', es: 'No estoy seguro' },
+  },
+  urinarySignsQ: { en: 'Any of these signs?', es: '¿Alguno de estos signos?' },
+  urinarySigns: {
+    crying: { en: 'Crying / vocalizing', es: 'Llanto / maullidos o quejidos' },
+    licking_rear: { en: 'Licking back end', es: 'Lamiéndose la parte trasera' },
+    pink_red_tinge: { en: 'Pink / red tinge', es: 'Tinte rosado / rojo' },
+  },
+  catLitterStressQ: { en: 'Any recent litter brand change, new box, guests, or home stress?', es: '¿Cambio reciente de marca de arena, caja nueva, visitas o estrés en casa?' },
+  accidentPatternQ: { en: 'How are accidents or extra trips happening?', es: '¿Cómo ocurren los accidentes o viajes extra?' },
+  accidentPatternOptions: {
+    wet_spots_asleep: { en: 'Wet spots where they slept', es: 'Manchas húmedas donde durmió' },
+    asking_out_flooding: { en: 'Asking out / flooding litter box', es: 'Pidiendo salir / llenando mucho el arenero' },
+    both: { en: 'Both', es: 'Ambos' },
+  },
+  urinaryAppetiteQ: { en: 'Appetite or weight change too?', es: '¿Cambio en el apetito o peso también?' },
+  urinaryAppetiteOptions: {
+    eating_more: { en: 'Eating more', es: 'Come más' },
+    eating_less: { en: 'Eating less', es: 'Come menos' },
+    lost_weight: { en: 'Lost weight', es: 'Bajó de peso' },
+    no_change: { en: 'No change', es: 'Sin cambios' },
+  },
+
+  // Skin / Ears
+  skinEarsTitle: { en: 'Skin, Itching & Ears', es: 'Piel, Picazón y Oídos' },
+  skinItchToggle: { en: 'Itchy skin, licking, or scratching?', es: '¿Picazón en la piel, lamido o rascado?' },
+  itchMeterLabel: { en: 'Itch Meter (1 = Occasional scratch, 10 = Non-stop)', es: 'Medidor de Picazón (1 = Rascado ocasional, 10 = Sin parar)' },
+  itchPatternQ: { en: 'Pattern?', es: '¿Patrón?' },
+  itchPatterns: {
+    first_time: { en: 'First time ever', es: 'Primera vez' },
+    seasonal: { en: 'Same season every year', es: 'Misma época cada año' },
+    year_round: { en: 'Year-round', es: 'Todo el año' },
+  },
+  allPetsFleaQ: { en: 'Are ALL pets in the home on flea prevention?', es: '¿TODAS las mascotas en casa usan prevención contra pulgas?' },
+  allPetsFleaOptions: {
+    yes_all: { en: 'Yes, all pets', es: 'Sí, todas las mascotas' },
+    only_this_pet: { en: 'Only this pet', es: 'Solo esta mascota' },
+    no_unsure: { en: 'No / Not sure', es: 'No / No estoy seguro' },
+  },
+  earIssueToggle: { en: 'Ear scratching, shaking, or odor?', es: '¿Se rasca las orejas, sacude la cabeza o tiene mal olor?' },
+  whichEarQ: { en: 'Which ear(s)?', es: '¿Qué oído(s)?' },
+  earSignsQ: { en: 'Signs noticed:', es: 'Signos observados:' },
+  earSigns: {
+    head_shaking: { en: 'Head shaking', es: 'Sacudir la cabeza' },
+    scratching_ear: { en: 'Scratching ear', es: 'Rascarse el oído' },
+    strong_odor: { en: 'Strong odor', es: 'Olor fuerte' },
+    dark_yellow_buildup: { en: 'Dark or yellow buildup', es: 'Secreción oscura o amarilla' },
+    head_tilt: { en: 'Head tilted to one side', es: 'Cabeza inclinada hacia un lado' },
+  },
+  bathSwimQ: { en: 'Bath or swimming in the last week?', es: '¿Baño o natación en la última semana?' },
+  earDropsQ: { en: 'Have you put any ear cleaner or ear drops in today or yesterday?', es: '¿Le puso limpiador o gotas en los oídos hoy o ayer?' },
+  earDropsNamePlaceholder: { en: 'Product name if known (optional)', es: 'Nombre del producto si lo sabe (opcional)' },
+
+  // Mobility
+  mobilityTitle: { en: 'Limping, Pain & Mobility', es: 'Cojera, Dolor y Movilidad' },
+  whichLegQ: { en: 'Which leg(s)?', es: '¿Cuál(es) pata(s)?' },
+  legOptions: {
+    front_left: { en: 'Front Left', es: 'Delantera Izquierda' },
+    front_right: { en: 'Front Right', es: 'Delantera Derecha' },
+    back_left: { en: 'Back Left', es: 'Trasera Izquierda' },
+    back_right: { en: 'Back Right', es: 'Trasera Derecha' },
+    multiple_unsure: { en: 'More than one / Unsure', es: 'Más de una / No estoy seguro' },
+  },
+  weightBearingQ: { en: 'Weight bearing?', es: '¿Cómo apoya la pata?' },
+  weightBearingOptions: {
+    stiff_normal: { en: 'Walking normally, just stiff', es: 'Camina normal, solo rígido' },
+    limping_weight: { en: 'Limping, puts weight down', es: 'Cojea, pero apoya peso' },
+    toe_touching: { en: 'Just touching toes', es: 'Solo toca con los dedos' },
+    non_weight_bearing: { en: 'Holding leg completely up', es: 'Levanta la pata por completo' },
+  },
+  limpOnsetQ: { en: 'How did it start?', es: '¿Cómo comenzó?' },
+  limpOnsetOptions: {
+    sudden_play: { en: 'Suddenly during play/running', es: 'De repente jugando o corriendo' },
+    woke_up: { en: 'Woke up like this', es: 'Amaneció así' },
+    gradual: { en: 'Slowly over days/weeks', es: 'Poco a poco en días o semanas' },
+    fall_injury: { en: 'Possible fall/injury', es: 'Posible caída o golpe' },
+  },
+  limpWorstQ: { en: 'Worst timing?', es: '¿Cuándo empeora?' },
+  limpWorstOptions: {
+    after_getting_up: { en: 'Right after getting up', es: 'Justo al levantarse' },
+    after_exercise: { en: 'After walks/exercise', es: 'Después de caminar o hacer ejercicio' },
+    constant: { en: 'Constant all day', es: 'Constante todo el día' },
+  },
+
+  // Respiratory
+  respiratoryTitle: { en: 'Coughing, Sneezing & Breathing', es: 'Tos, Estornudos y Respiración' },
+  urgentBreathingQ: { en: 'Are you seeing any of these breathing signs right now?', es: '¿Nota alguno de estos signos al respirar ahora mismo?' },
+  urgentBreathingOptions: {
+    open_mouth_cat: { en: 'Open-mouth breathing (cat)', es: 'Respiración con la boca abierta (gato)' },
+    labored_belly_rest: { en: 'Rapid, labored belly breathing at rest', es: 'Respiración rápida y agitada con el abdomen en reposo' },
+    pale_blue_gums: { en: 'Pale, white, or bluish gums', es: 'Encías pálidas, blancas o azuladas' },
+  },
+  coughToggle: { en: 'Coughing?', es: '¿Tos?' },
+  coughSoundQ: { en: 'What does it sound like?', es: '¿Cómo suena?' },
+  coughSoundOptions: {
+    dry_honk: { en: 'Dry honking sound', es: 'Sonido seco como bocina' },
+    hacking_stuck: { en: 'Hacking like something is stuck', es: 'Carraspeo como si tuviera algo atorado' },
+    wet_rattly: { en: 'Wet / rattly cough', es: 'Tos húmeda / con flema' },
+    white_foam_end: { en: 'Gags up white foam at the end', es: 'Termina sacando espuma blanca' },
+  },
+  coughTimingQ: { en: 'When most?', es: '¿Cuándo ocurre más?' },
+  coughTimingOptions: {
+    excitement_leash: { en: 'Excitement / leash pull', es: 'Emoción / al jalar la correa' },
+    night_lying: { en: 'At night / lying down', es: 'De noche / al acostarse' },
+    at_rest: { en: 'At rest', es: 'En reposo' },
+    all_day: { en: 'All day', es: 'Todo el día' },
+  },
+  coughExposureQ: { en: 'Boarding, grooming, daycare, or dog park in the last 14 days?', es: '¿Pensión, estética, guardería o parque para perros en los últimos 14 días?' },
+  sneezeToggle: { en: 'Sneezing or nasal discharge?', es: '¿Estornudos o secreción nasal?' },
+  nostrilQ: { en: 'Which nostril(s)?', es: '¿Qué fosa nasal?' },
+  nasalDischargeQ: { en: 'Discharge look?', es: '¿Aspecto de la secreción?' },
+  nasalDischargeOptions: {
+    clear: { en: 'Clear / watery', es: 'Transparente / aguada' },
+    thick_yellow_green: { en: 'Thick yellow / green', es: 'Espesa amarilla / verde' },
+    bloody_pink: { en: 'Bloody / pink', es: 'Con sangre / rosada' },
+  },
+
+  // Eyes
+  eyesTitle: { en: 'Eye Details', es: 'Detalles de los Ojos' },
+  whichEyeQ: { en: 'Which eye(s)?', es: '¿Qué ojo(s)?' },
+  eyeSignsQ: { en: 'Signs:', es: 'Signos:' },
+  eyeSigns: {
+    squinting: { en: 'Squinting / holding shut', es: 'Entrecerrando / manteniéndolo cerrado' },
+    pawing_face: { en: 'Pawing / rubbing face', es: 'Tallándose la cara con la pata' },
+    redness: { en: 'Redness', es: 'Enrojecimiento' },
+    green_yellow_discharge: { en: 'Green / yellow discharge', es: 'Secreción verde / amarilla' },
+    cloudy_bluish: { en: 'Cloudy / bluish look', es: 'Aspecto nublado / azulado' },
+    bumping_into_things: { en: 'Bumping into things', es: 'Chocando con objetos' },
+  },
+  eyeTraumaQ: { en: 'Possible scratch, cat play, grooming, or bushes?', es: '¿Posible rasguño, juego con otro gato, estética o arbustos?' },
+  homeEyeDropsQ: { en: 'Have you put ANY eye drops or ointment in at home?', es: '¿Ha aplicado ALGUNAS gotas o pomada en los ojos en casa?' },
+  homeEyeDropsOptions: {
+    no: { en: 'No', es: 'No' },
+    saline_wash: { en: 'Plain saline wash', es: 'Lavado salino simple' },
+    leftover_or_human: { en: 'Leftover pet drops or human drops', es: 'Gotas sobrantes de mascota o gotas humanas' },
+  },
+
+  // Lump / Wound
+  lumpTitle: { en: 'Lump, Bump or Wound Details', es: 'Detalles de Bulto o Herida' },
+  lumpNoticedQ: { en: 'When first noticed?', es: '¿Cuándo lo notó por primera vez?' },
+  lumpNoticedOptions: {
+    this_week: { en: 'Today / This week', es: 'Hoy / Esta semana' },
+    '2_4_weeks': { en: '2–4 weeks ago', es: 'Hace 2–4 semanas' },
+    '1_6_months': { en: '1–6 months ago', es: 'Hace 1–6 meses' },
+    over_6_months: { en: '> 6 months ago', es: 'Hace más de 6 meses' },
+  },
+  lumpChangeQ: { en: 'Changed since found?', es: '¿Ha cambiado desde que lo encontró?' },
+  lumpChangeOptions: {
+    same_size: { en: 'Same size', es: 'Mismo tamaño' },
+    growing: { en: 'Growing steadily', es: 'Creciendo constantemente' },
+    waxes_wanes: { en: 'Seems to grow and shrink', es: 'Parece crecer y encogerse' },
+    color_or_opened: { en: 'Changed color or opened up', es: 'Cambió de color o se abrió' },
+  },
+  lumpFeelQ: { en: 'Feel / behavior:', es: 'Consistencia / comportamiento:' },
+  lumpFeelOptions: {
+    soft_moveable: { en: 'Soft / moveable', es: 'Suave / movible' },
+    firm_hard: { en: 'Firm / hard', es: 'Firme / duro' },
+    licks_chews: { en: 'Pet licks / chews at it', es: 'Lo lame / muerde' },
+    bleeding_oozing: { en: 'Bleeding or oozing', es: 'Sangrando o supurando' },
+    painful: { en: 'Painful when touched', es: 'Doloroso al tacto' },
+  },
+
+  // Preventatives & Diet & Home Meds & Comfort
+  prevDietTitle: { en: 'Preventatives, Diet & Home Care', es: 'Preventivos, Dieta y Cuidado en Casa' },
+  preventativeQ: { en: 'Flea, Tick & Heartworm Prevention', es: 'Prevención de Pulgas, Garrapatas y Gusano del Corazón' },
+  lastDoseQ: { en: 'Last Dose Given', es: 'Última Dosis Dada' },
+  lastDoseOptions: {
+    within_30d: { en: 'Within 30 days', es: 'En los últimos 30 días' },
+    '1_3_mo': { en: '1–3 months ago', es: 'Hace 1–3 meses' },
+    overdue: { en: 'Overdue / > 3 months', es: 'Vencida / > 3 meses' },
+    unsure: { en: 'Unsure', es: 'No estoy seguro' },
+  },
+  dietQ: { en: 'What does {pet} normally eat?', es: '¿Qué come {pet} normalmente?' },
+  dietBrandPlaceholder: { en: 'Brand / recipe (e.g. Purina Pro Plan)', es: 'Marca / receta (ej. Purina Pro Plan)' },
+  dietTypeOptions: {
+    dry: { en: 'Dry', es: 'Croquetas' },
+    wet: { en: 'Wet', es: 'Húmeda / Lata' },
+    fresh: { en: 'Fresh', es: 'Fresca' },
+    raw: { en: 'Raw', es: 'Cruda' },
+  },
+  cupSizeQ: { en: 'Which scoop/cup do you use?', es: '¿Qué taza o medida usa?' },
+  cupSizeOptions: {
+    standard_8oz: { en: 'Standard 8-oz Measuring Cup', es: 'Taza medidora estándar (8 oz)' },
+    large_12_16oz: { en: 'Large Drinking Cup / Scoop (~12–16 oz)', es: 'Vaso grande / pala (~12–16 oz)' },
+    free_fed: { en: 'Free-Fed / Bowl Always Full', es: 'Libre acceso / plato siempre lleno' },
+  },
+  mealsPerDayQ: { en: 'Meals per day', es: 'Comidas al día' },
+  mealsOptions: {
+    '1x': { en: '1x', es: '1x' },
+    '2x': { en: '2x', es: '2x' },
+    '3x': { en: '3x', es: '3x' },
+    grazes: { en: 'Grazes', es: 'Pica todo el día' },
+  },
+  dietExtrasOptions: {
+    recent_change: { en: 'Recent diet change', es: 'Cambio reciente de dieta' },
+    treats: { en: 'Daily treats', es: 'Premios diarios' },
+    table_scraps: { en: 'Table scraps', es: 'Sobras de mesa' },
+  },
+  regularMedsQ: { en: 'Daily / Regular Medications', es: 'Medicamentos Diarios / Regulares' },
+  regularMedsPlaceholder: { en: 'List daily meds or leave blank if none', es: 'Anote medicamentos diarios o deje en blanco si no toma' },
+  gaveMedToday: { en: 'Gave dose today', es: 'Se dio la dosis hoy' },
+
+  homeTreatmentsTitle: { en: 'Last 72 Hours Home Treatments', es: 'Tratamientos en Casa (Últimas 72 Horas)' },
+  homeTreatmentsPrompt: {
+    en: 'Have you given any leftover pet medications, human OTC products, or home remedies in the last 72 hours? (This simply helps the doctor know what is already in {pet}’s system.)',
+    es: '¿Le ha dado algún medicamento sobrante de mascota, producto humano sin receta o remedio casero en las últimas 72 horas? (Esto simplemente ayuda al médico a saber qué ya está en el sistema de {pet}.)',
+  },
+  homeTreatmentOptions: {
+    nothing: { en: 'Nothing given', es: 'Nada administrado' },
+    leftover_nsaid: { en: 'Leftover pet pain med (Carprofen/Rimadyl/Onsior)', es: 'Medicina de dolor sobrante de mascota (Carprofen/Rimadyl/Onsior)' },
+    leftover_gaba_traz: { en: 'Leftover Gabapentin / Trazodone', es: 'Gabapentina / Trazodona sobrante' },
+    benadryl: { en: 'Benadryl / Allergy pill', es: 'Benadryl / Pastilla para alergia' },
+    pepto_pepcid_pumpkin: { en: 'Pepto-Bismol / Pepcid / Pumpkin', es: 'Pepto-Bismol / Pepcid / Calabaza' },
+    human_pain_med: { en: 'Human pain reliever (Ibuprofen / Tylenol / Aspirin)', es: 'Analgésico humano (Ibuprofeno / Tylenol / Aspirina)' },
+    topical_or_drops: { en: 'Ear/Eye drops or topical cream', es: 'Gotas para oídos/ojos o crema tópica' },
+  },
+  homeTreatmentDetailPlaceholder: { en: 'Name / dose if remembered (optional)', es: 'Nombre / dosis si lo recuerda (opcional)' },
+
+  comfortTitle: { en: 'Fear-Free Comfort & Top Question', es: 'Comodidad Sin Miedo y Pregunta Principal' },
+  comfortPrompt: { en: 'How can our team make {pet} most comfortable today?', es: '¿Cómo puede nuestro equipo hacer que {pet} se sienta más cómodo hoy?' },
+  comfortOptions: {
+    loves_treats: { en: 'Loves treats & attention', es: 'Le encantan los premios y cariños' },
+    shy: { en: 'Shy / takes a minute to warm up', es: 'Tímido / tarda un minuto en entrar en confianza' },
+    sensitive_paws_ears_mouth: { en: 'Sensitive about paws, ears, or mouth', es: 'Sensible en patas, oídos o boca' },
+    nervous_other_pets: { en: 'Nervous around other pets in lobby', es: 'Nervioso cerca de otras mascotas en recepción' },
+    calming_meds_given: { en: 'Gave pre-visit calming meds today', es: 'Tomó medicina calmante antes de venir' },
+  },
+  calmingTimingQ: { en: 'When were calming meds given?', es: '¿Cuándo se dio la medicina calmante?' },
+  calmingTimingOptions: {
+    under_1h: { en: '< 1 hr ago', es: '< 1 hora' },
+    '1_3h': { en: '1–3 hrs ago', es: 'Hace 1–3 horas' },
+    over_3h: { en: '> 3 hrs ago', es: 'Hace > 3 horas' },
+  },
+  topQuestionLabel: { en: 'What is the #1 question you want the doctor to answer today?', es: '¿Cuál es la pregunta #1 que desea que el médico responda hoy?' },
+  topQuestionPlaceholder: { en: 'Optional — type anything on your mind...', es: 'Opcional — escriba lo que tenga en mente...' },
+
+  // Confirmation
+  kioskDoneTitle: { en: 'You’re all checked in!', es: '¡Su registro está completo!' },
+  kioskDoneBody: {
+    en: 'Please hand the iPad back to the front desk or take a seat. Our team has your updates!',
+    es: 'Por favor devuelva el iPad a recepción o tome asiento. ¡Nuestro equipo ya tiene sus datos!',
+  },
+  kioskResetIn: { en: 'Resetting for next check-in in', es: 'Reiniciando para el siguiente paciente en' },
+  startNextCheckIn: { en: 'Start Next Check-In', es: 'Iniciar Siguiente Registro' },
+  phoneQrTitle: { en: 'Show this code at check-in', es: 'Muestre este código en recepción' },
+  phoneQrSub: {
+    en: 'Our front desk can scan this right from your screen — no account needed.',
+    es: 'Recepción puede escanear esto directamente de su pantalla — sin cuenta.',
+  },
+  copySummaryFallback: { en: 'Copy / Text Summary to Clinic', es: 'Copiar Resumen para la Clínica' },
+  copied: { en: 'Copied!', es: '¡Copiado!' },
+} as const;
+
+export function t(entry: { en: string; es: string }, lang: Language, vars?: Record<string, string>): string {
+  let str = entry[lang] || entry.en;
+  if (vars) {
+    for (const [k, v] of Object.entries(vars)) {
+      str = str.replaceAll(`{${k}}`, v);
+    }
+  }
+  return str;
+}
